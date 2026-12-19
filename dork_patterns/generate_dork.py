@@ -16,5 +16,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-notepad dork_patterns/generate_dork.py
