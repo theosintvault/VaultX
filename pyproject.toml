@@ -4,7 +4,7 @@ version = "1.0.1"
 description = "High-velocity OSINT pivot engine for advanced reconnaissance."
 authors = ["VaultX Team <dev@theosintvault.com>"]
 readme = "README.md"
-packages = [{include = "theosintvault"}]
+packages = [{include = "theosintvault"}, {include = "pivot_engine"}]
 
 [tool.poetry.dependencies]
 python = "^3.8"
@@ -13,6 +13,10 @@ colorama = "^0.4.6"
 
 [tool.poetry.scripts]
 vaultx = "theosintvault.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
 
 [build-system]
 requires = ["poetry-core>=1.0.0"]
