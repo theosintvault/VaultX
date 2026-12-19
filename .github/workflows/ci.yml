@@ -15,5 +15,5 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m pip install pytest
-      - run: python -m compileall -q pivot_engine theosintvault
+      - run: python -m compileall -q pivot_engine theosintvault cli dork_patterns
       - run: PYTHONPATH=. pytest
