@@ -1,26 +1,7 @@
-# samples
+# Dork patterns
 
-Example datasets and test data for validating and demonstrating the toolkit’s features.
+This directory contains query-generation code and sample patterns used by VaultX.
 
-## Purpose
+The query templates are search strings. They do not perform the searches themselves. Review the generated query before sending it to a search engine.
 
-- Provide realistic sample input for development, demo, and testing.
-- Allow users and contributors to see example data formats and usage.
-
-## Directory Structure
-
-- Contains sample files such as `.json`, `.csv`, or plain text for various test cases.
-
-## Example Usage
-
-To run a test with a sample input:
-
-```bash
-python ../pivot_engine/pivot.py --input email_samples.txt
-```
-
-Or reference the samples when writing new scripts or tests.
-
-## Author
-
-@theosintvault
+See `generate_dork.py` for the current implementation.
