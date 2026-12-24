@@ -49,16 +49,16 @@ def pivots_username(entity: str):
     return base
 
 # ----------------------------------------
-# EXECUTION ENGINE (The Missing Piece)
+# CLI entry point
 # ----------------------------------------
 def main():
-    parser = argparse.ArgumentParser(description='VaultX: Elite OSINT Engine')
-    parser.add_argument('target', help='Target to trace')
+    parser = argparse.ArgumentParser(description='VaultX lookup links')
+    parser.add_argument('target', help='Email address, username, phone number, URL, or domain')
     args = parser.parse_args()
 
     target = args.target
     kind = classify(target)
-    print(f"{Fore.CYAN}[*] Target Classified as: {kind.upper()}")
+    print(f"{Fore.CYAN}[*] Input type: {kind.upper()}")
 
     results = []
     if kind == "email": results = pivots_email(target)
