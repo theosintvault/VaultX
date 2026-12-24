@@ -1,36 +1,36 @@
 # VaultX
 
-VaultX is a Python OSINT toolkit with separate query-generation and entity-pivot modules.
+VaultX contains Python code for building search queries and opening investigative pivots.
 
-## Clone
+The repository has two separate parts:
+
+- `theosintvault/cli.py` classifies an input as an email, phone number, URL, username, or domain. The current CLI creates a Have I Been Pwned URL for an email address and a GitHub profile URL for a username. It does not run the separate pivot engine.
+- `pivot_engine/` contains search and lookup functions. The current code queries DuckDuckGo and Bing, checks phone numbers against SpyDialer, removes duplicate results, and extracts domains from returned links.
+
+The modules are not wired together as one complete investigation workflow. Review the code before using it in a case.
+
+## Install
+
+Python 3.8 or later.
 
 ```sh
 git clone https://github.com/theosintvault/VaultX.git
 cd VaultX
+python -m pip install -e .
 ```
 
-## Modules
-
-- `dork_patterns/`: search query pattern utilities
-- `pivot_engine/`: entity classification and pivot helpers
-- `theosintvault/`: package and command-line entry point
-- `cli/`: command-line implementation
-- `tests/`: automated tests
-
-## Development
-
-Python 3.8 or later is declared in `pyproject.toml`. Install the project dependencies and run the test suite:
+## Run the CLI
 
 ```sh
-python -m pip install -e .
-python -m pip install pytest
-PYTHONPATH=. pytest
+vaultx --help
+vaultx analyst@example.com
+vaultx sample_username
 ```
 
-## Command line
+The CLI currently creates starting URLs for email addresses and usernames. Other input types are classified but do not produce lookup results.
 
-The package entry point is configured in `pyproject.toml`. The CLI accepts one target value and prints the supported pivots for that input.
+## Tests
 
-## Scope
-
-The repository contains local query and pivot helpers. External lookups, live account checks, and complete coverage of every listed platform depend on the implementations and data files present in the repository.
+```sh
+pytest
+```
