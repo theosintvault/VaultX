@@ -1,33 +1,9 @@
-# pivot_engine
+# Pivot engine
 
-Automates investigative pivot workflows in OSINT. Streams data from one investigative step to the next for efficiency and speed.
+This directory contains the lookup code in `pivot.py` and the supporting modules under `api/`.
 
-## Purpose
+The current `run_pivot()` function accepts an email address, phone number, or other text. It searches DuckDuckGo and Bing, removes duplicate links, and extracts domains from the results. For phone numbers it also requests the SpyDialer page and checks the returned page text for a few line-type indicators.
 
-The module is built to:
-- Chain together multiple OSINT lookups on a piece of data
-- Automate “pivoting” across search engines, social sites, public records, and other sources
+The search and lookup functions use public websites. Results depend on those sites, their page markup, and their rate limits. The code catches request errors and may return an empty result.
 
-## Directory Structure
-
-- `pivot.py` - Main logic for orchestrating pivot actions
-- `api/` - (Describe the purpose of this submodule if present)
-
-## Example Usage
-
-```python
-from pivot_engine.pivot import PivotEngine
-
-engine = PivotEngine()
-engine.pivot('target@example.com')
-```
-
-## TODO
-
-- Document available pivot types
-- List supported data sources
-- Add more code snippets and expected output
-
-## Author
-
-Maintained by @theosintvault
+The package CLI in `theosintvault/cli.py` does not call this module. Run and test the pivot code separately.
