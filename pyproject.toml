@@ -1,8 +1,8 @@
 [tool.poetry]
-name = "theosintvault"
+name = "vaultx"
 version = "1.0.1"
-description = "High-velocity OSINT pivot engine for advanced reconnaissance."
-authors = ["VaultX Team <dev@theosintvault.com>"]
+description = "Python tools for building search queries and entity pivots."
+authors = ["Nicole Hurey"]
 readme = "README.md"
 packages = [{include = "theosintvault"}, {include = "pivot_engine"}]
 
