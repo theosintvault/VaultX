@@ -1,6 +1,13 @@
-# OSINT Vault Toolkit
+# VaultX
 
-VaultX contains a Python OSINT toolkit with separate query-generation and entity-pivot modules.
+VaultX is a Python OSINT toolkit with separate query-generation and entity-pivot modules.
+
+## Clone
+
+```sh
+git clone https://github.com/theosintvault/VaultX.git
+cd VaultX
+```
 
 ## Modules
 
