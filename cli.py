@@ -46,10 +46,10 @@ def main():
         print(f"{Fore.CYAN}[*] Input type: EMAIL")
         data_type = 'email'
     elif PHONE_RE.match(target):
-        print(f"{Fore.CYAN}[*] Target Type: PHONE")
+        print(f"{Fore.CYAN}[*] Input type: PHONE")
         data_type = 'phone'
     else:
-        print(f"{Fore.CYAN}[*] Target Type: USERNAME")
+        print(f"{Fore.CYAN}[*] Input type: USERNAME")
 
     platforms = load_data(data_type)
     print(f"[*] Checking {len(platforms)} entries from {DATA_DIR}...\n")
