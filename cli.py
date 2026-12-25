@@ -12,7 +12,7 @@ EMAIL_RE = re.compile(r'^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$', re.I)
 PHONE_RE = re.compile(r'^\+?1?\d{9,15}$')
 USERNAME_RE = re.compile(r'^[a-zA-Z0-9._-]{3,25}$')
 
-# Ensures it finds the data folder in the root
+# Resolve the lookup data directory.
 DATA_DIR = Path(__file__).resolve().parent / "data"
 
 def load_data(kind):
@@ -36,14 +36,14 @@ def verify_site(label, url_template, query):
 
 def main():
     parser = argparse.ArgumentParser(description='VaultX lookup links')
-    parser.add_argument('target', help='Target to trace')
+    parser.add_argument('target', help='Email address, phone number, or username')
     args = parser.parse_args()
 
     target = args.target
     data_type = 'usernames'
 
     if EMAIL_RE.match(target):
-        print(f"{Fore.CYAN}[*] Target Type: EMAIL")
+        print(f"{Fore.CYAN}[*] Input type: EMAIL")
         data_type = 'email'
     elif PHONE_RE.match(target):
         print(f"{Fore.CYAN}[*] Target Type: PHONE")
@@ -52,7 +52,7 @@ def main():
         print(f"{Fore.CYAN}[*] Target Type: USERNAME")
 
     platforms = load_data(data_type)
-    print(f"[*] Scanning {len(platforms)} vectors from {DATA_DIR}...\n")
+    print(f"[*] Checking {len(platforms)} entries from {DATA_DIR}...\n")
     
     with ThreadPoolExecutor(max_workers=10) as executor:
         executor.map(lambda p: verify_site(p['label'], p['url_template'], target), platforms)
