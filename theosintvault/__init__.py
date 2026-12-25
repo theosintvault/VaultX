@@ -1,17 +1,14 @@
-"""
-VaultX: High-Velocity OSINT Infiltration Engine
-Surpassing standard reconnaissance through deep-pivot interrogation.
-"""
+"""VaultX query and lookup utilities."""
 
 import pathlib
 import json
 
 __version__ = "1.0.1"
-__author__  = "VaultX Dev Team"
+__author__ = "Nicole Hurey"
 
-# Elite Logic: Auto-load Data Stats on Import
+# Load counts from the bundled lookup files.
 def get_vector_counts():
-    """Dynamically count the 1000+ vectors currently loaded in the vault."""
+    """Count entries in the bundled lookup files."""
     data_path = pathlib.Path(__file__).parent / "data"
     counts = {}
     for filename in ["usernames.json", "emails.json", "phones.json", "domains.json"]:
@@ -21,5 +18,5 @@ def get_vector_counts():
                 counts[filename.split('.')[0]] = len(json.load(f))
     return counts
 
-# This makes the vector counts available to the CLI instantly
+# Make the counts available when the package is imported.
 VECTOR_STATS = get_vector_counts()
