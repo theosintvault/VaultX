@@ -35,7 +35,7 @@ def verify_site(label, url_template, query):
     return None
 
 def main():
-    parser = argparse.ArgumentParser(description='VaultX: Elite OSINT Engine')
+    parser = argparse.ArgumentParser(description='VaultX lookup links')
     parser.add_argument('target', help='Target to trace')
     args = parser.parse_args()
 
